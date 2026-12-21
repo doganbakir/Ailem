@@ -44,7 +44,8 @@ header small{display:block;font-weight:400;opacity:.85;min-height:1.2em;font-siz
  <h4>Kişiler (özel yazmak için dokunun, grup için işaretleyin)</h4>
  <div id="kisiler"></div>
  <button id="grupBtn">İşaretlilerle grup kur</button>
- <div class="surum">Ailem v1.1</div>
+ <button id="cikisBtn">🚪 Çıkış yap</button>
+ <div class="surum">Ailem v1.2</div>
 </div>
 <div id="sohbet" hidden>
  <div id="liste"></div>
@@ -152,6 +153,16 @@ $('adBtn').onclick = async () => {
   const yeni = prompt('Yeni adınız?', adlar[ben])?.trim(); if (!yeni) return;
   const r = await db.rpc('ad_degistir', { yeni });
   r.error ? hata(r.error) : nabiz();
+};
+
+$('cikisBtn').onclick = async () => {
+  if (!confirm('Çıkış yapılsın mı?')) return;
+  try {
+    const sw = await navigator.serviceWorker?.getRegistration();
+    await (await sw?.pushManager.getSubscription())?.unsubscribe();
+  } catch (e) { console.warn(e); }
+  await db.auth.signOut({ scope:'local' });
+  location.reload();
 };
 
 let dokunma = 0, dokunmaZaman, parola;
