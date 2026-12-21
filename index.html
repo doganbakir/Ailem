@@ -145,7 +145,11 @@ $('kayit').onclick = async () => {
   if (!$('ad').value.trim() || !$('kod').value) return alert('Ad ve davet kodu gerekli.');
   const kimlik = { email:$('eposta').value, password:$('sifre').value };
   let { error } = await db.auth.signUp(kimlik);
-  if (error) ({ error } = await db.auth.signInWithPassword(kimlik));
+  if (error) {
+    const ilk = error;
+    ({ error } = await db.auth.signInWithPassword(kimlik));
+    if (error) error = ilk;
+  }
   if (error) return hata(error);
   const r = await db.rpc('katil', { davet:$('kod').value, isim:$('ad').value.trim() });
   r.error ? hata(r.error) : baslat();
