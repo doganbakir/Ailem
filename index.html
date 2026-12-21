@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Ailem</title>
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="data:image/png;base64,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cI/VA7Ozi+8QgHdZN7AGe/k93gJ6g+UCS/Jq0HecAL5n+sOq7G4BuMf6gLXZ49/yV0ATsGSZlL9yGZy/AgKIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgKhfo5+bqfz2x+9T/bxf/f3nXzP+2HQ4AQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQNTHT18+Rz86QJsTAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABE/QO9h0Z9IwAgfgAAAABJRU5ErkJggg=="><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAK6klEQVR4Xu3cTbIbNRhA0YRiHlYaZmENDNkpS6AopyCVvOe07f6RdM8Zh+S5LX0XRQ0fP335/AGAnl96HxmAfwkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAGl///lX+vPTJgB03aa/BpAlAER9O/c1gKaPn758bn5ysu6M+9/++D37WAhyAqDl/r/sOwqQIgCEbJnvW34NrEEAqNg+2bf/SpiaAJDw6Ex/9NfDjASA9T03zZ/7p2Ai3gJiZbsMca8GsSonAJa1y/T3X4qxMAFgTXtN/5t9fzcYhACwoCPm9RG/J1xLAFjNcZP6uN8ZLuESmHWcNqBdC7MGJwAWcdr0dyXAMgSAFZw5/W/O/xNhdwLA9K6axVf9ubAXAWBu107ha/90eJFLYGY11PB1LcyMnACY0lDT35UAkxIA5jPa9L8Z86eCOwSAyYw8Z0f+2eBHAsBMxp+w4/+E8B8BYBqzzNZZfk7wFhATmHSkejWIwTkBMLpJp79rYcYnAAxt3ul/M/vPz9oEgHGtMT3X+BQsSQAY1Epzc6XPwkpcAjOchcela2GG4gTAWBae/q4EGI0AMJC1p/9N4TMyCwFgFJ3J2PmkDE4AGEJtJtY+L2MSAK7XnIbNT81QvAXElQzBDx+8GsRlnAC4jOl/4zlwFQHgGqbetzwNLiEAXMC8+5FnwvkEgLOZdO/xZDiZS2DOY8Bt5P8YwTmcADiJ6b+dZ8U5BIAzmGiP8sQ4gQBwOLPsOZ4bRxMAjmWKvcLT41AugTmK4bUj18IcwQmAQ5j++/I8OYIAsD/T6gieKrsTAHZmTh3Hs2VfAsCeTKijecLsSADYjdl0Ds+ZvXgLiB0YSZfwahAvcgLgVab/VTx5XiQAvMQMupbnzysEgOeZPiPwLfA0AeBJ5s44fBc8xyUwDzNuhuVamIc4AfAY039kvh0eIgA8wHwZn++I7QSArUyWWfim2EgA2MRMmYvviy1cAvMTRsnUXAtzhxMA95j+s/MNIgA8w+xYg++R9zgB8DZTYyW+Td4kALzBvFiP75QfCQDfMylW5ZvlO94C4n8GRIRXg7hxAuAr07/Dd40A4N/9uzQAJwD+ZRY0+d7xV0B1pkCZbz/OJXCXzc9/XAs3OQFEmf58y3poEoAiu50fWRVBApBjn/Mea6NGAFrscO6zQlIEIMTeZgvrpMNbQAm2NE/watDynADWZ/rzHCtneQKwOHuYV1g/axOAldm9vM4qWpgALMu+ZS/W0qpcAi/IduUgroUX4wSwGtOf41hdixGApdifHM0aW4kArMPO5BxW2jIEYBH2JGey3tbgEnh6tiIXci08NSeAuZn+XMsKnJoATMzeYwTW4bwEYFZ2HeOwGiclAFOy3xiNNTkjAZiPncaYrMzpeAtoJjYYU/Bq0CycAKZh+jMLa3UWAjAHO4q5WLFTEIAJ2EvMyLodnwCMzi5iXlbv4FwCj8vmYRmuhcfkBDAo05+VWM9jEoAR2S2sx6oekAAMxz5hVdb2aARgLHYIa7PChyIAA7E3KLDOx+EtoCHYEgR5NehyTgDXM/1psvIvJwAXswcos/6vJQBXsvrBLriQAFzGuocbe+EqLoEvYLnDm1wLn8wJ4GymP7zH7jiZAJzK+ob77JEzCcB5rGzYwk45jQCcxJqG7eyXc7gEPpylDE9zLXwoJ4Bjmf7wCjvoUAJwIGsXXmcfHUcAjmLVwl7spoMIwCGsV9iXPXUEAdiflQpHsLN25y2gPVmgcAKvBu3FCWA3pj+cw17biwDsw4qEM9lxuxCAHViLcD777nUC8CqrEK5i973IJfDzLD4YhGvh5zgBPMn0h3HYj88RgGdYbTAau/IJAvAw6wzGZG8+SgAeY4XByOzQh7gE3srCgom4Ft7CCWAT0x/mYs9uIQA/ZyXBjOzcnxKAn7CGYF72730CcI/VA7Ozi+8QgHdZN7AGe/k93gJ6g+UCS/Jq0HecAL5n+sOq7G4BuMf6gLXZ49/yV0ATsGSZlL9yGZy/AgKIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgKhfo5+bqfz2x+9T/bxf/f3nXzP+2HQ4AQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQNTHT18+Rz86QJsTAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABE/QO9h0Z9IwAgfgAAAABJRU5ErkJggg==">
 <style>
 :root{color-scheme:light dark}*{box-sizing:border-box}
@@ -14,7 +15,9 @@ button{background:#0f766e;color:#fff;border:0}
 #liste{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
 .m{max-width:80%;padding:8px 12px;border-radius:14px;background:#8883;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
 .ben{align-self:flex-end;background:#0f766e55}.m small{display:block;opacity:.7}.m img{max-width:100%;display:block;border-radius:8px}
-form{display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#metin{flex:1;min-width:0}
+header{flex:none}form{display:flex;align-items:flex-end;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#metin{flex:1;min-width:0;resize:none;max-height:120px;font:inherit;padding:10px 14px;border-radius:22px;border:1px solid #8886;line-height:22px;height:44px}
+.ikon{width:44px;height:44px;flex:none;padding:0;border-radius:50%;background:transparent;font-size:22px}.gonder{background:#0f766e}
 #ana{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 #sohbetler,#kisiler{display:flex;flex-direction:column;gap:6px}.satir{display:flex;gap:8px;align-items:center}
 .satir button{flex:1;text-align:left;background:#8883;color:inherit}.satir input{width:22px;height:22px}#geri,#baslik{cursor:pointer}
@@ -30,14 +33,18 @@ form{display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom)
 </div>
 <div id="ana" hidden>
  <div id="sohbetler"></div>
+ <button id="bildirim">🔔 Bildirimleri aç</button>
  <h4>Kişiler (özel yazmak için dokunun, grup için işaretleyin)</h4>
  <div id="kisiler"></div>
  <button id="grupBtn">İşaretlilerle grup kur</button>
 </div>
 <div id="sohbet" hidden>
  <div id="liste"></div>
- <form id="yaz"><button type="button" id="fotoBtn" aria-label="Fotoğraf">📷</button><input id="dosya" type="file" accept="image/*" hidden>
- <input id="metin" placeholder="Mesaj" autocomplete="off"><button>Gönder</button></form>
+ <form id="yaz">
+ <button type="button" class="ikon" id="kameraBtn" aria-label="Fotoğraf çek">📷</button>
+ <button type="button" class="ikon" id="fotoBtn" aria-label="Galeriden seç">🖼️</button>
+ <input id="kamera" type="file" accept="image/*" capture="environment" hidden><input id="dosya" type="file" accept="image/*" hidden>
+ <textarea id="metin" rows="1" placeholder="Mesaj"></textarea><button class="ikon gonder" aria-label="Gönder">➤</button></form>
 </div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -45,6 +52,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const URL_ = 'https://idjydkzvwcgzwilvxihf.supabase.co';
 const KEY = 'sb_publishable_i6W4sTaOtEKqaPTsBFfg0w_rsUygyFE';
 const db = createClient(URL_, KEY);
+const VAPID = 'BLJbs8XMxzHVOLotImrtptnvozqgoP1789bjqqCOWT2GOKJZgMmhM75sy6pPPMb7p2zr0jm6PRd1nEHVBWkhvwM';
 const $ = id => document.getElementById(id);
 let ben, adlar = {}, kanal, aktif;
 const gorulen = new Set();
@@ -62,6 +70,7 @@ async function baslat() {
   kanal ??= db.channel('aile').on('postgres_changes', { event:'INSERT', schema:'public', table:'mesajlar' }, p => p.new.sohbet === aktif ? goster(p.new) : !aktif && liste())
     .subscribe(s => s === 'SUBSCRIBED' && yenile());
   liste();
+  if (window.Notification?.permission === 'granted') abone().catch(console.warn);
 }
 const yenile = () => aktif ? yukle() : liste();
 function satir(yazi, tikla) {
@@ -160,11 +169,12 @@ $('yaz').onsubmit = async e => {
   if (!metin) return;
   const { data, error } = await db.from('mesajlar').insert({ metin, sohbet:aktif }).select().single();
   if (error) return hata(error);
-  $('metin').value = ''; goster(data);
+  $('metin').value = ''; boy(); goster(data); haber(data.id);
 };
 $('fotoBtn').onclick = () => $('dosya').click();
-$('dosya').onchange = async () => {
-  const f = $('dosya').files[0], oda = aktif; if (!f) return;
+$('kameraBtn').onclick = () => $('kamera').click();
+$('dosya').onchange = $('kamera').onchange = async e => {
+  const giris = e.target, f = giris.files[0], oda = aktif; if (!f) return;
   try {
     const bmp = await createImageBitmap(f);
     const o = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
@@ -176,9 +186,32 @@ $('dosya').onchange = async () => {
     if (up.error) throw up.error;
     const { data, error } = await db.from('mesajlar').insert({ foto:yol, sohbet:oda }).select().single();
     if (error) throw error;
-    goster(data);
+    goster(data); haber(data.id);
   } catch (e) { hata(e); }
-  $('dosya').value = '';
+  giris.value = '';
+};
+const haber = id => db.functions.invoke('bildirim', { body:{ id } });
+const boy = () => { const t = $('metin'); t.style.height = '44px'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
+$('metin').oninput = boy;
+$('yaz').querySelector('.gonder').onpointerdown = e => e.preventDefault();
+const ekran = () => { document.body.style.height = visualViewport.height + 'px'; scrollTo(0, 0); asagi(); };
+visualViewport.addEventListener('resize', ekran);
+
+async function abone() {
+  const sw = await navigator.serviceWorker.register('sw.js');
+  await navigator.serviceWorker.ready;
+  const s = await sw.pushManager.getSubscription() || await sw.pushManager.subscribe({ userVisibleOnly:true,
+    applicationServerKey:Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0)) });
+  const r = await db.rpc('abone_ol', { veri:s.toJSON() });
+  if (r.error) throw r.error;
+  $('bildirim').textContent = '🔔 Bildirimler açık';
+}
+$('bildirim').onclick = async () => {
+  if (!('PushManager' in window)) return alert('iPhone: Safari > Paylaş > Ana Ekrana Ekle. Sonra simgeden açın.');
+  try {
+    if (await Notification.requestPermission() !== 'granted') return alert('Bildirim izni verilmedi. Tarayıcı ayarlarından izin verin.');
+    await abone();
+  } catch (e) { hata(e); }
 };
 document.addEventListener('visibilitychange', () => !document.hidden && kanal && yenile());
 baslat();
