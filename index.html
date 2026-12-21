@@ -21,9 +21,15 @@ header{flex:none}form{display:flex;align-items:flex-end;gap:4px;padding:6px 6px 
 #ana{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 #sohbetler,#kisiler{display:flex;flex-direction:column;gap:6px}.satir{display:flex;gap:8px;align-items:center}
 .satir button{flex:1;text-align:left;background:#8883;color:inherit}.satir input{width:22px;height:22px}#geri,#baslik{cursor:pointer}
+header small{display:block;font-weight:400;opacity:.85;min-height:1.2em;font-size:13px}
+.m img{width:220px;max-width:100%;max-height:260px;object-fit:cover;cursor:pointer}
+#tam{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9}#tam img{max-width:100%;max-height:100%}
+.surum{text-align:center;opacity:.5;font-size:12px;padding:12px;user-select:none;touch-action:manipulation}
+#panel{position:fixed;inset:0;background:Canvas;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;display:flex;flex-direction:column;gap:8px;z-index:8}
+.salla{animation:salla .08s linear 12}@keyframes salla{25%{transform:translate(8px,-4px)}75%{transform:translate(-8px,4px)}}
 [hidden]{display:none!important}
 </style></head><body>
-<header><span id="geri" hidden>‹ </span><span id="baslik">Ailem</span></header>
+<header><span id="geri" hidden>‹ </span><span id="baslik">Ailem</span><small id="durum"></small></header>
 <div id="giris">
  <input id="eposta" type="email" placeholder="E-posta">
  <input id="sifre" type="password" placeholder="Şifre (en az 6 karakter)">
@@ -34,18 +40,24 @@ header{flex:none}form{display:flex;align-items:flex-end;gap:4px;padding:6px 6px 
 <div id="ana" hidden>
  <div id="sohbetler"></div>
  <button id="bildirim">🔔 Bildirimleri aç</button>
+ <button id="adBtn">✏️ Adımı değiştir</button>
  <h4>Kişiler (özel yazmak için dokunun, grup için işaretleyin)</h4>
  <div id="kisiler"></div>
  <button id="grupBtn">İşaretlilerle grup kur</button>
+ <div class="surum">Ailem v1.1</div>
 </div>
 <div id="sohbet" hidden>
  <div id="liste"></div>
  <form id="yaz">
+ <button type="button" class="ikon" id="titreBtn" aria-label="Titreşim gönder">📳</button>
  <button type="button" class="ikon" id="kameraBtn" aria-label="Fotoğraf çek">📷</button>
  <button type="button" class="ikon" id="fotoBtn" aria-label="Galeriden seç">🖼️</button>
  <input id="kamera" type="file" accept="image/*" capture="environment" hidden><input id="dosya" type="file" accept="image/*" hidden>
  <textarea id="metin" rows="1" placeholder="Mesaj"></textarea><button class="ikon gonder" aria-label="Gönder">➤</button></form>
 </div>
+<div id="tam" hidden><img alt="Fotoğraf"></div>
+<div id="panel" hidden><h3>Yönetici paneli</h3><div id="ozet"></div><div id="uyeListe"></div>
+ <button id="kodBtn">Davet kodunu değiştir</button><button id="kapat">Kapat</button></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 // Supabase'den alacağınız iki değer:
@@ -54,7 +66,8 @@ const KEY = 'sb_publishable_i6W4sTaOtEKqaPTsBFfg0w_rsUygyFE';
 const db = createClient(URL_, KEY);
 const VAPID = 'BLJbs8XMxzHVOLotImrtptnvozqgoP1789bjqqCOWT2GOKJZgMmhM75sy6pPPMb7p2zr0jm6PRd1nEHVBWkhvwM';
 const $ = id => document.getElementById(id);
-let ben, adlar = {}, kanal, aktif;
+let ben, adlar = {}, kanal, aktif, kisiBilgi = {}, ozelKisi, yazanZaman, sonYazdim = 0, sonTitre = 0;
+const TITRE = '📳 Titreşim!';
 const gorulen = new Set();
 const hata = e => alert(e.message || e);
 
@@ -67,9 +80,17 @@ async function baslat() {
   if (!data.length) return alert('Adınızı ve davet kodunu yazıp "Yeni kayıt"a basın.');
   data.forEach(u => adlar[u.id] = u.ad);
   $('giris').hidden = true;
-  kanal ??= db.channel('aile').on('postgres_changes', { event:'INSERT', schema:'public', table:'mesajlar' }, p => p.new.sohbet === aktif ? goster(p.new) : !aktif && liste())
+  kanal ??= db.channel('aile').on('postgres_changes', { event:'INSERT', schema:'public', table:'mesajlar' }, p => {
+      const m = p.new;
+      if (m.metin === TITRE && m.gonderen !== ben) titre();
+      m.sohbet === aktif ? goster(m) : !aktif && liste();
+    }).on('broadcast', { event:'yaziyor' }, ({ payload:v }) => {
+      if (v.sohbet !== aktif || v.uye === ben) return;
+      $('durum').textContent = (adlar[v.uye] || 'Biri') + ' yazıyor…';
+      clearTimeout(yazanZaman); yazanZaman = setTimeout(() => { yazanZaman = null; durumYaz(); }, 3000);
+    })
     .subscribe(s => s === 'SUBSCRIBED' && yenile());
-  liste();
+  liste(); nabiz();
   if (window.Notification?.permission === 'granted') abone().catch(console.warn);
 }
 const yenile = () => aktif ? yukle() : liste();
@@ -80,32 +101,94 @@ function satir(yazi, tikla) {
 async function liste() {
   const [u, s, k] = await Promise.all(['uyeler','sohbetler','katilimcilar'].map(t => db.from(t).select()));
   if (u.error || s.error || k.error) return hata(u.error || s.error || k.error);
-  u.data.forEach(x => adlar[x.id] = x.ad);
+  u.data.forEach(x => { adlar[x.id] = x.ad; kisiBilgi[x.id] = x; });
   if (aktif) return;
   $('ana').hidden = false;
   $('sohbetler').replaceChildren(...s.data.map(x => {
     const diger = x.ozel_anahtar && k.data.find(y => y.sohbet === x.id && y.uye !== ben);
     const isim = x.ozel_anahtar ? '👤 ' + (adlar[diger?.uye] || '?') : '👥 ' + x.ad;
-    return satir(isim, () => ac(x.id, isim));
+    return satir(isim, () => ac(x.id, isim, diger?.uye));
   }));
   const secili = new Set([...document.querySelectorAll('#kisiler :checked')].map(c => c.value));
   $('kisiler').replaceChildren(...u.data.filter(x => x.id !== ben).map(x => {
-    const d = satir(x.ad, async () => {
+    const d = satir(x.ad + ' · ' + gorulme(x), async () => {
       const r = await db.rpc('ozel_ac', { diger:x.id });
-      r.error ? hata(r.error) : ac(r.data, '👤 ' + x.ad);
+      r.error ? hata(r.error) : ac(r.data, '👤 ' + x.ad, x.id);
     });
     const c = document.createElement('input'); c.type = 'checkbox'; c.value = x.id; c.checked = secili.has(x.id);
     d.prepend(c); return d;
   }));
 }
-function ac(id, isim) {
+function gorulme(u) {
+  if (!u?.son_gorulme) return '';
+  const t = new Date(u.son_gorulme);
+  if (Date.now() - t < 70000) return '🟢 çevrimiçi';
+  const saat = t.toLocaleTimeString('tr', { hour:'2-digit', minute:'2-digit' });
+  return 'son görülme ' + (t.toDateString() === new Date().toDateString() ? saat : t.toLocaleDateString('tr', { day:'numeric', month:'short' }) + ' ' + saat);
+}
+const durumYaz = () => { if (!yazanZaman) $('durum').textContent = aktif && ozelKisi ? gorulme(kisiBilgi[ozelKisi]) : ''; };
+async function nabiz() {
+  if (!ben || document.hidden) return;
+  await db.rpc('goruldum');
+  const { data } = await db.from('uyeler').select();
+  data?.forEach(x => { adlar[x.id] = x.ad; kisiBilgi[x.id] = x; });
+  aktif ? durumYaz() : liste();
+}
+setInterval(nabiz, 30000);
+document.addEventListener('visibilitychange', nabiz);
+function titre() {
+  navigator.vibrate?.([300,100,300,100,500]);
+  document.body.classList.remove('salla'); void document.body.offsetWidth; document.body.classList.add('salla');
+}
+$('titreBtn').onclick = async () => {
+  if (Date.now() - sonTitre < 10000) return alert('10 saniye bekleyin.');
+  sonTitre = Date.now();
+  const { data, error } = await db.from('mesajlar').insert({ metin:TITRE, sohbet:aktif }).select().single();
+  if (error) return hata(error);
+  titre(); goster(data); haber(data.id);
+};
+$('tam').onclick = () => $('tam').hidden = true;
+$('adBtn').onclick = async () => {
+  const yeni = prompt('Yeni adınız?', adlar[ben])?.trim(); if (!yeni) return;
+  const r = await db.rpc('ad_degistir', { yeni });
+  r.error ? hata(r.error) : nabiz();
+};
+
+let dokunma = 0, dokunmaZaman, parola;
+document.querySelector('.surum').onclick = () => {
+  clearTimeout(dokunmaZaman); dokunmaZaman = setTimeout(() => dokunma = 0, 1500);
+  if (++dokunma < 7) return;
+  dokunma = 0;
+  parola = prompt('Yönetici parolası'); if (parola) panel();
+};
+async function panel() {
+  const r = await db.rpc('yonetim', { parola });
+  if (r.error) return hata(r.error);
+  $('ozet').textContent = `${r.data.uye} üye · ${r.data.mesaj} mesaj · ${r.data.foto} fotoğraf`;
+  const { data } = await db.from('uyeler').select().order('ad');
+  $('uyeListe').replaceChildren(...data.map(u => satir(u.ad + (u.id === ben ? ' (siz)' : ' · çıkar ✖'), async () => {
+    if (u.id === ben || !confirm(u.ad + ' çıkarılsın mı? Mesajları da silinir.')) return;
+    const s = await db.rpc('uye_cikar', { parola, kim:u.id });
+    s.error ? hata(s.error) : panel();
+  })));
+  $('panel').hidden = false;
+}
+$('kapat').onclick = () => $('panel').hidden = true;
+$('kodBtn').onclick = async () => {
+  const yeni = prompt('Yeni davet kodu (en az 8 karakter)')?.trim(); if (!yeni) return;
+  const r = await db.rpc('kod_degistir', { parola, yeni });
+  r.error ? hata(r.error) : alert('Davet kodu değişti.');
+};
+
+function ac(id, isim, kisi) {
+  ozelKisi = kisi; clearTimeout(yazanZaman); yazanZaman = null;
   aktif = id; gorulen.clear(); $('liste').replaceChildren(); $('metin').value = '';
   $('baslik').textContent = isim; $('geri').hidden = false; $('ana').hidden = true; $('sohbet').hidden = false;
-  yukle();
+  durumYaz(); yukle();
 }
 $('geri').onclick = $('baslik').onclick = () => {
   if (!aktif) return;
-  aktif = null; $('baslik').textContent = 'Ailem'; $('geri').hidden = true; $('sohbet').hidden = true;
+  aktif = null; clearTimeout(yazanZaman); yazanZaman = null; $('durum').textContent = ''; $('baslik').textContent = 'Ailem'; $('geri').hidden = true; $('sohbet').hidden = true;
   liste();
 };
 $('grupBtn').onclick = async () => {
@@ -139,7 +222,7 @@ async function goster(m) {
   d.append(bas);
   if (m.foto) {
     const { data } = await db.storage.from('fotolar').createSignedUrl(m.foto, 3600);
-    const img = new Image(); img.onload = asagi; img.src = data?.signedUrl || ''; img.alt = 'Fotoğraf'; d.append(img);
+    const img = new Image(); img.onload = asagi; img.onclick = () => { $('tam').firstChild.src = img.src; $('tam').hidden = false; }; img.src = data?.signedUrl || ''; img.alt = 'Fotoğraf'; d.append(img);
   }
   if (m.metin) d.append(m.metin);
   asagi();
@@ -192,7 +275,12 @@ $('dosya').onchange = $('kamera').onchange = async e => {
 };
 const haber = id => db.functions.invoke('bildirim', { body:{ id } });
 const boy = () => { const t = $('metin'); t.style.height = '44px'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
-$('metin').oninput = boy;
+$('metin').oninput = () => {
+  boy();
+  if (Date.now() - sonYazdim < 2000) return;
+  sonYazdim = Date.now();
+  kanal?.send({ type:'broadcast', event:'yaziyor', payload:{ sohbet:aktif, uye:ben } });
+};
 $('yaz').querySelector('.gonder').onpointerdown = e => e.preventDefault();
 const ekran = () => { document.body.style.height = visualViewport.height + 'px'; scrollTo(0, 0); asagi(); };
 visualViewport.addEventListener('resize', ekran);
