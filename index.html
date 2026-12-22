@@ -109,6 +109,28 @@ header small{font-size:11.5px;opacity:.8}
 #giris .logo svg{width:56px;height:56px}#kodNot{text-align:center;opacity:.6;font-size:13px}
 #aramaYazi{white-space:pre-line}
 .tik{float:right;margin:5px 0 0 10px;font-size:12px;opacity:.55;letter-spacing:-2px}.tik.oku{color:#22c55e;opacity:1;font-weight:700}
+
+.anahtar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:var(--hafif)}
+.anahtar input{appearance:none;-webkit-appearance:none;width:52px;height:32px;padding:0;border:0;border-radius:16px;background:#8886;position:relative;transition:.2s;flex:none}
+.anahtar input::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px #0004}
+.anahtar input:checked{background:var(--renk)}.anahtar input:checked::after{left:23px}
+.ipucu{opacity:.55;margin:-4px 4px 0;font-size:12.5px}
+.kart,.m{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.hSerit{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px;scrollbar-width:none}.hSerit::-webkit-scrollbar{display:none}
+.hOge{flex:none;width:68px;text-align:center;cursor:pointer;font-size:12px}.hOge .halka{width:64px;height:64px;border-radius:50%;padding:3px;margin:0 auto 4px;background:#8886;position:relative}
+.hOge.var .halka{background:linear-gradient(135deg,var(--renk),#ec4899,#f59e0b)}.hOge.var.gorulmus .halka{background:#8886}
+.hOge .halka .av,.hOge .halka .avkap{width:100%;height:100%;border:3px solid var(--yuz);border-radius:50%}.hOge .halka .avkap .av{width:100%;height:100%;border:0}
+.hOge .arti{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--renk);color:#fff;font-weight:700;line-height:22px;border:2px solid var(--yuz);font-size:15px}
+.hOge span.ad{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75}
+#hikaye{position:fixed;inset:0;background:#000;color:#fff;z-index:11;display:flex;align-items:center;justify-content:center;user-select:none}
+#hBar{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:4px;z-index:2}#hBar i{flex:1;height:3px;border-radius:2px;background:#fff4;overflow:hidden}#hBar i b{display:block;height:100%;width:0;background:#fff}#hBar i.bitti b{width:100%}
+#hBar i.suruyor b{width:100%;transition:width 5s linear}
+.hUst{position:absolute;left:12px;right:12px;top:calc(22px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:2;text-shadow:0 1px 4px #000}.hUst .orta{flex:1}.hUst button{background:#0006;color:#fff;border-radius:50%;width:38px;height:38px}
+#hIcerik{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}#hIcerik img{max-width:100%;max-height:100%}
+#hIcerik .yazi2{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:36px;font-size:28px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+#hSol,#hSag{position:absolute;top:70px;bottom:0;z-index:1}#hSol{left:0;width:30%}#hSag{right:0;width:70%}
+.renkSec{display:flex;gap:10px}.renkSec button{width:38px;height:38px;border-radius:50%;padding:0}.renkSec button.sec{outline:3px solid var(--renk);outline-offset:2px}
+textarea.hikayeYazi{min-height:110px;resize:none;border-radius:14px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="kalp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs><symbol id="logo" viewBox="0 0 64 64"><path d="M6 31 32 8l26 23v22a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5Z" fill="#fff"/><path d="M32 51C20.5 43.5 17 37.5 17 32.5a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 5-3.5 11-15 18.5Z" fill="url(#kalp)"/></symbol></svg>
 <header><span id="geri" hidden>‹</span><div id="marka"><svg><use href="#logo"/></svg><span class="yazi">Ailem</span></div><img id="basAv" class="av" alt="" hidden><div class="orta" hidden><span id="baslik">Ailem</span><small id="durum"></small></div><button id="sesliBtn" aria-label="Sesli arama" hidden>📞</button><button id="videoBtn" aria-label="Görüntülü arama" hidden>🎥</button><button id="menuBtn" aria-label="Menü" hidden>⋮</button><button id="ayarBtn" class="benav" aria-label="Ayarlar" hidden></button></header>
@@ -138,15 +160,23 @@ header small{font-size:11.5px;opacity:.8}
 </div>
 <div id="ayarlar" hidden><h3>Ayarlar</h3>
  <div class="profil"><img id="benimAv" class="av" alt=""><div><div class="adSatir"><span id="benAd"></span><button id="adBtn" aria-label="Adı değiştir">✏️</button></div><small id="alanYazi"></small></div></div>
- <input id="avatarDosya" type="file" accept="image/*" hidden><button id="avatarBtn">📷 Profil fotoğrafı seç</button>
- <button id="bildirim">🔔 Bildirimleri aç</button>
+ <small class="ipucu">Profil resminize dokunarak yenisini seçebilir veya silebilirsiniz.</small>
+ <input id="avatarDosya" type="file" accept="image/*" hidden>
+ <label>Bildirim ve ses</label>
+ <div class="anahtar"><span>📳 Titreşim</span><input id="tTitresim" type="checkbox" role="switch"></div>
+ <div class="anahtar"><span>🔊 Ses</span><input id="tSes" type="checkbox" role="switch"></div>
+ <div class="anahtar"><span>🔔 Bildirimler</span><input id="tBildirim" type="checkbox" role="switch"></div>
+ <button id="bildirim">🧪 Bildirimi test et</button>
  <label>Renk</label><div id="renkler"></div>
  <label>Görünüm</label><select id="mod"><option value="light dark">Telefona göre</option><option value="light">Açık</option><option value="dark">Koyu</option></select>
  <label>Sohbet arka planı</label><select id="zemin"><option value="desen">Desenli</option><option value="duz">Düz</option></select>
+ <button id="yonBtn" hidden>🛠️ Yönetici paneli</button>
  <button id="cikisBtn">🚪 Çıkış yap</button><button id="ayarKapat">Geri</button>
- <div class="surum">Ailem v3.0</div></div>
+ <div class="surum">Ailem v3.1 · 22.12.2026 22:55</div></div>
 <div id="arama" hidden><video id="uzak" autoplay playsinline></video><video id="kendi" autoplay playsinline muted></video>
  <div id="aramaYazi"></div><div class="dugmeler"><button id="kabul">📞 Aç</button><button id="mikrofon">🎤 Sesi kapat</button><button id="kapatAra">Kapat</button></div></div>
+<div id="hikaye" hidden><div id="hBar"></div><div class="hUst"><span id="hAv"></span><div class="orta"><b id="hAd"></b><br><small id="hZaman"></small></div><button id="hSil" hidden aria-label="Sil">🗑️</button><button id="hKapat" aria-label="Kapat">✕</button></div><div id="hIcerik"></div><div id="hSol"></div><div id="hSag"></div></div>
+<input id="hFoto" type="file" accept="image/*" hidden><input id="hKamera" type="file" accept="image/*" capture="environment" hidden>
 <div id="tam" hidden><img alt="Fotoğraf"></div>
 <div id="panel" hidden><h3>Yönetici paneli</h3><div id="ozet"></div>
  <label>Davet kodları</label><div id="kodlar"></div>
@@ -164,7 +194,7 @@ const db = createClient(URL_, KEY);
 const VAPID = 'BLJbs8XMxzHVOLotImrtptnvozqgoP1789bjqqCOWT2GOKJZgMmhM75sy6pPPMb7p2zr0jm6PRd1nEHVBWkhvwM';
 const $ = id => document.getElementById(id);
 const SUTUN = 'id,ad,son_gorulme,avatar_zaman,alan';
-let ben, adlar = {}, kanal, aktif, kisiBilgi = {}, ozelKisi, yazanZaman, sonYazdim = 0, sonTitre = 0, veri = { u:[], s:[], k:[], son:{} }, sekme = 'ozel', yonetici = false, aktifSohbet, benAlan;
+let ben, adlar = {}, kanal, aktif, kisiBilgi = {}, ozelKisi, yazanZaman, sonYazdim = 0, sonTitre = 0, veri = { u:[], s:[], k:[], son:{}, h:[] }, sekme = 'ozel', yonetici = false, aktifSohbet, benAlan, tercih = { titresim:true, ses:true, bildirim:true }, gizliSet = new Set(), gizliSohbet = new Set();
 const TITRE = '📳 Titreşim!';
 const gorulen = new Set();
 const hata = e => alert(e.message || e);
@@ -178,13 +208,17 @@ async function baslat() {
   if (!data.length) return alert('Adınızı ve davet kodunu yazıp "Yeni kayıt"a basın.');
   data.forEach(u => adlar[u.id] = u.ad);
   benAlan = data.find(x => x.id === ben)?.alan;
-  yonetici = !!(await db.from('uyeler').select('yonetici').eq('id', ben).single()).data?.yonetici;
+  const kendi = (await db.from('uyeler').select('yonetici,titresim,ses,bildirim').eq('id', ben).single()).data;
+  yonetici = !!kendi?.yonetici;
+  if (kendi) tercih = { titresim:kendi.titresim !== false, ses:kendi.ses !== false, bildirim:kendi.bildirim !== false };
   $('giris').hidden = true;
   kanal ??= db.channel('aile').on('postgres_changes', { event:'INSERT', schema:'public', table:'mesajlar' }, p => {
       const m = p.new;
       if (m.metin === TITRE && m.gonderen !== ben) titre();
       if (m.gonderen !== ben && m.sohbet !== aktif) teslimYaz(m.sohbet, m.id);
       m.sohbet === aktif ? goster(m) : !aktif && liste();
+    }).on('postgres_changes', { event:'DELETE', schema:'public', table:'mesajlar' }, p => {
+      document.querySelector(`#liste .m[data-id="${p.old?.id}"]`)?.remove(); mesajMap.delete(p.old?.id);
     }).on('postgres_changes', { event:'*', schema:'public', table:'okumalar' }, p => {
       if (p.new?.sohbet) { okumaIsle([p.new]); if (p.new.sohbet === aktif) tikleriGuncelle(); }
     }).on('broadcast', { event:'yaziyor' }, ({ payload:v }) => {
@@ -216,19 +250,113 @@ function kart(av, baslik, alt, sag, tikla) {
 const zamanYaz = z => { const t = new Date(z); return t.toDateString() === new Date().toDateString()
   ? t.toLocaleTimeString('tr', { hour:'2-digit', minute:'2-digit' }) : t.toLocaleDateString('tr', { day:'numeric', month:'short' }); };
 async function liste() {
-  const [u, s, k, m, o] = await Promise.all([
+  const [u, s, k, m, o, hk, gz, gs] = await Promise.all([
     db.from('uyeler').select(SUTUN), db.from('sohbetler').select(), db.from('katilimcilar').select(),
-    db.from('mesajlar').select('id,sohbet,metin,foto,zaman,gonderen').order('id', { ascending:false }).limit(300), db.from('okumalar').select()]);
+    db.from('mesajlar').select('id,sohbet,metin,foto,zaman,gonderen').order('id', { ascending:false }).limit(300), db.from('okumalar').select(), db.from('hikayeler').select().order('id'), db.from('gizlenenler').select('mesaj'), db.from('gizli_sohbet').select('sohbet')]);
   if (u.error || s.error || k.error || m.error) return hata(u.error || s.error || k.error || m.error);
   await avatarYukle(u.data);
   u.data.forEach(x => { adlar[x.id] = x.ad; kisiBilgi[x.id] = x; });
-  const son = {}; for (const x of m.data) son[x.sohbet] ??= x;
-  veri = { u:u.data, s:s.data, k:k.data, son };
+  gizliSet = new Set((gz.data || []).map(x => x.mesaj)); gizliSohbet = new Set((gs.data || []).map(x => x.sohbet));
+  const son = {}; for (const x of m.data) if (!gizliSet.has(x.id)) son[x.sohbet] ??= x;
+  const gun = 864e5, hh = hk.data || [];
+  veri = { u:u.data, s:s.data, k:k.data, son, h:hh.filter(x => Date.now() - new Date(x.zaman) < gun) };
+  hikayeTemizle(hh.filter(x => x.sahip === ben && Date.now() - new Date(x.zaman) >= gun));
   if (o.data) okumaIsle(o.data);
   for (const x of s.data) { const e = son[x.id]; if (e && e.gonderen !== ben) teslimYaz(x.id, e.id); }
   if (aktif) return;
   $('ana').hidden = false; ciz(); basGoster();
 }
+const HRENK = ['linear-gradient(135deg,#0f766e,#22c55e)', 'linear-gradient(135deg,#7c3aed,#ec4899)', 'linear-gradient(135deg,#2563eb,#06b6d4)', 'linear-gradient(135deg,#b91c1c,#f59e0b)', 'linear-gradient(135deg,#334155,#0f172a)'];
+const hGoruldu = () => { try { return JSON.parse(localStorage.getItem('hg') || '{}'); } catch { return {}; } };
+async function hikayeTemizle(eski) {
+  if (!eski.length) return;
+  const yollar = eski.filter(x => x.foto).map(x => x.foto);
+  if (yollar.length) await db.storage.from('hikayeler').remove(yollar).catch(() => {});
+  await db.from('hikayeler').delete().in('id', eski.map(x => x.id));
+}
+function hikayeSerit() {
+  const grup = new Map();
+  for (const x of veri.h) (grup.get(x.sahip) ?? grup.set(x.sahip, []).get(x.sahip)).push(x);
+  const g = hGoruldu(), d = document.createElement('div'); d.className = 'hSerit';
+  const oge = (id, ad, av, var_, gorulmus, arti, tikla) => {
+    const e = document.createElement('div'); e.className = 'hOge' + (var_ ? ' var' : '') + (gorulmus ? ' gorulmus' : ''); e.onclick = tikla;
+    const h2 = document.createElement('div'); h2.className = 'halka'; h2.append(av);
+    if (arti) { const a = document.createElement('div'); a.className = 'arti'; a.textContent = '+'; a.onclick = ev => { ev.stopPropagation(); yeniHikayeAc(); }; h2.append(a); }
+    const s = document.createElement('span'); s.className = 'ad'; s.textContent = ad; e.append(h2, s); return e;
+  };
+  const benimki = grup.get(ben);
+  d.append(oge(ben, 'Hikayem', avatar(ben), !!benimki, false, true, () => benimki ? hikayeAc(ben) : yeniHikayeAc()));
+  for (const [sahip, liste_] of grup) {
+    if (sahip === ben) continue;
+    const son = liste_[liste_.length - 1].id;
+    d.append(oge(sahip, (adlar[sahip] || '?').split(' ')[0], avatar(sahip), true, (g[sahip] || 0) >= son, false, () => hikayeAc(sahip)));
+  }
+  return d;
+}
+function yeniHikayeAc() {
+  sayfaAc('Hikaye paylaş',
+    secenek('📷 Fotoğraf çek', () => $('hKamera').click()),
+    secenek('🖼️ Galeriden seç', () => $('hFoto').click()),
+    secenek('✏️ Yazı yaz', hikayeYazisi));
+}
+function hikayeYazisi() {
+  const t = document.createElement('textarea'); t.className = 'hikayeYazi'; t.placeholder = 'Ne düşünüyorsun?'; t.maxLength = 300;
+  const rs = document.createElement('div'); rs.className = 'renkSec'; let sec = 0;
+  HRENK.forEach((r, i) => { const b = document.createElement('button'); b.style.background = r; if (!i) b.className = 'sec'; b.onclick = () => { sec = i; [...rs.children].forEach(c => c.classList.toggle('sec', c === b)); }; rs.append(b); });
+  const p = dugme('Paylaş', async () => {
+    const metin = t.value.trim(); if (!metin) return;
+    const r = await db.from('hikayeler').insert({ metin, renk:String(sec) }); if (r.error) return hata(r.error);
+    await katmanKapat(); liste();
+  });
+  setTimeout(() => sayfaAc('Yazı hikayesi', t, rs, p), 0);
+}
+async function hikayeFotoYukle(f) {
+  try {
+    const bmp = await createImageBitmap(f), o = Math.min(1, 1080 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = bmp.width * o; c.height = bmp.height * o;
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .78));
+    const yol = ben + '/' + crypto.randomUUID() + '.jpg';
+    const up = await db.storage.from('hikayeler').upload(yol, blob, { contentType:'image/jpeg' }); if (up.error) throw up.error;
+    const r = await db.from('hikayeler').insert({ foto:yol }); if (r.error) throw r.error;
+    liste();
+  } catch (e) { hata(e); }
+}
+$('hFoto').onchange = $('hKamera').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) hikayeFotoYukle(f); };
+let hOgeler = [], hNo = 0, hSure;
+function hikayeAc(sahip) {
+  hOgeler = veri.h.filter(x => x.sahip === sahip).sort((a, b) => a.id - b.id); if (!hOgeler.length) return;
+  hNo = 0; $('hikaye').hidden = false; katmanAc(() => { clearTimeout(hSure); $('hikaye').hidden = true; liste(); });
+  hGoster();
+}
+async function hGoster() {
+  clearTimeout(hSure);
+  if (hNo >= hOgeler.length) return history.back();
+  if (hNo < 0) hNo = 0;
+  const x = hOgeler[hNo];
+  const g = hGoruldu(); g[x.sahip] = Math.max(g[x.sahip] || 0, x.id); try { localStorage.setItem('hg', JSON.stringify(g)); } catch {}
+  $('hBar').replaceChildren(...hOgeler.map((_, i) => { const e = document.createElement('i'); e.className = i < hNo ? 'bitti' : ''; e.append(document.createElement('b')); return e; }));
+  $('hAv').replaceChildren(avatar(x.sahip)); $('hAv').firstChild.style.cssText = 'width:38px;height:38px';
+  $('hAd').textContent = x.sahip === ben ? 'Hikayem' : adlar[x.sahip] || '?'; $('hZaman').textContent = zamanYaz(x.zaman);
+  $('hSil').hidden = x.sahip !== ben;
+  const ic = $('hIcerik');
+  if (x.foto) {
+    const { data } = await db.storage.from('hikayeler').createSignedUrl(x.foto, 3600);
+    const i = new Image(); i.src = data?.signedUrl || ''; ic.replaceChildren(i);
+  } else { const d = document.createElement('div'); d.className = 'yazi2'; d.style.background = HRENK[+x.renk] || HRENK[0]; d.textContent = x.metin; ic.replaceChildren(d); }
+  requestAnimationFrame(() => requestAnimationFrame(() => $('hBar').children[hNo]?.classList.add('suruyor')));
+  hSure = setTimeout(() => { hNo++; hGoster(); }, 5000);
+}
+$('hSag').onclick = () => { hNo++; hGoster(); };
+$('hSol').onclick = () => { hNo--; hGoster(); };
+$('hKapat').onclick = () => history.back();
+$('hSil').onclick = async () => {
+  const x = hOgeler[hNo]; if (!x || !confirm('Bu hikaye silinsin mi?')) return;
+  clearTimeout(hSure);
+  if (x.foto) await db.storage.from('hikayeler').remove([x.foto]).catch(() => {});
+  const r = await db.from('hikayeler').delete().eq('id', x.id); if (r.error) return hata(r.error);
+  veri.h = veri.h.filter(y => y.id !== x.id); hOgeler.splice(hNo, 1); hGoster();
+};
 function bosEkran(ikon, yazi) { const d = document.createElement('div'); d.className = 'bos'; d.innerHTML = '<div></div><span></span>'; d.firstChild.textContent = ikon; d.lastChild.textContent = yazi; return d; }
 function selam(alt) {
   const d = document.createElement('div'); d.className = 'selam';
@@ -247,12 +375,13 @@ function ciz() {
   };
   const sohbetKarti = x => {
     const d = digeri(x), ad = x.ozel_anahtar ? (adlar[d] || '?') : x.ad;
-    return kart(x.ozel_anahtar ? avKap(d) : grupAv(), ad, onizle(x), veri.son[x.id] ? zamanYaz(veri.son[x.id].zaman) : '', () => ac(x.id, ad, x.ozel_anahtar ? d : undefined));
+    const c = kart(x.ozel_anahtar ? avKap(d) : grupAv(), ad, onizle(x), veri.son[x.id] ? zamanYaz(veri.son[x.id].zaman) : '', () => ac(x.id, ad, x.ozel_anahtar ? d : undefined));
+    uzunBas(c, () => sohbetMenu(x, ad)); return c;
   };
   const o = [];
   if (sekme === 'ozel') {
-    const l = veri.s.filter(x => x.ozel_anahtar).sort(sirala);
-    o.push(selam(l.length ? l.length + ' özel sohbetiniz var' : 'Yeni bir sohbet başlatın'), ...l.map(sohbetKarti));
+    const l = veri.s.filter(x => x.ozel_anahtar && !(gizliSohbet.has(x.id) && !veri.son[x.id])).sort(sirala);
+    o.push(hikayeSerit(), selam(l.length ? l.length + ' özel sohbetiniz var' : 'Yeni bir sohbet başlatın'), ...l.map(sohbetKarti));
     if (!l.length) o.push(bosEkran('💬', 'Henüz özel sohbet yok. Kişiler sekmesinden birini seçip yazmaya başlayın.'));
     $('fab').textContent = '✉️';
   } else if (sekme === 'grup') {
@@ -294,6 +423,7 @@ async function nabiz() {
 setInterval(nabiz, 30000);
 document.addEventListener('visibilitychange', nabiz);
 function titre() {
+  if (!tercih.titresim) return;
   navigator.vibrate?.([300,100,300,100,500]);
   document.body.classList.remove('salla'); void document.body.offsetWidth; document.body.classList.add('salla');
 }
@@ -322,13 +452,56 @@ $('cikisBtn').onclick = async () => {
   location.reload();
 };
 
-let dokunma = 0, dokunmaZaman, parola;
-document.querySelector('.surum').onclick = () => {
-  clearTimeout(dokunmaZaman); dokunmaZaman = setTimeout(() => dokunma = 0, 1500);
-  if (++dokunma < 7) return;
-  dokunma = 0;
-  parola = prompt('Yönetici parolası'); if (parola) panel();
+let parola;
+$('yonBtn').onclick = () => { parola = prompt('Yönetici parolası'); if (parola) panel(); };
+for (const [id, k] of [['tTitresim', 'titresim'], ['tSes', 'ses'], ['tBildirim', 'bildirim']]) $(id).onchange = async () => {
+  tercih[k] = $(id).checked;
+  const r = await db.rpc('ayar_kaydet', { t:tercih.titresim, s:tercih.ses, b:tercih.bildirim }); if (r.error) hata(r.error);
 };
+function uzunBas(el, fn) {
+  let z, basildi = false, x0 = 0, y0 = 0;
+  const iptal = () => clearTimeout(z);
+  el.addEventListener('pointerdown', e => { basildi = false; x0 = e.clientX; y0 = e.clientY; z = setTimeout(() => { basildi = true; navigator.vibrate?.(15); fn(); }, 550); });
+  el.addEventListener('pointermove', e => { if (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10) iptal(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, iptal));
+  el.addEventListener('click', e => { if (basildi) { e.stopImmediatePropagation(); e.preventDefault(); basildi = false; } }, true);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+const secenek = (yazi, tikla, tehlike) => { const b = dugme(yazi, async () => { await katmanKapat(); tikla(); }); if (tehlike) b.style.background = '#dc2626'; return b; };
+function mesajMenu(m) {
+  const o = [];
+  if (m.metin && m.metin !== TITRE) o.push(secenek('📋 Kopyala', () => navigator.clipboard?.writeText(m.metin)));
+  o.push(secenek('🙈 Benim için sil', async () => {
+    const r = await db.rpc('mesaj_gizle', { mid:m.id }); if (r.error) return hata(r.error);
+    gizliSet.add(m.id); document.querySelector(`#liste .m[data-id="${m.id}"]`)?.remove();
+  }));
+  if (m.gonderen === ben) o.push(secenek('🗑️ Herkesten sil', async () => {
+    if (!confirm('Bu mesaj herkesin ekranından silinsin mi?')) return;
+    if (m.foto) db.storage.from('fotolar').remove([m.foto]);
+    const r = await db.rpc('mesaj_sil', { mid:m.id }); if (r.error) return hata(r.error);
+    document.querySelector(`#liste .m[data-id="${m.id}"]`)?.remove();
+  }, true));
+  sayfaAc('Mesaj', ...o);
+}
+async function grupSil(s) {
+  if (s.olusturan === ben || yonetici) {
+    if (!confirm(`"${s.ad}" grubu HERKES için silinsin mi? Tüm mesajlar ve fotoğraflar gider.`)) return false;
+    await fotolariSil(s.id);
+    const r = await db.rpc('sohbet_sil', { sid:s.id }); if (r.error) { hata(r.error); return false; }
+  } else {
+    if (!confirm(`"${s.ad}" grubundan ayrılmak istiyor musunuz?`)) return false;
+    const r = await db.rpc('gruptan_ayril', { sid:s.id }); if (r.error) { hata(r.error); return false; }
+  }
+  return true;
+}
+function sohbetMenu(x, ad) {
+  const o = [secenek('🧹 Mesajları benden sil', async () => {
+    if (!confirm(`"${ad}" sohbetindeki mesajlar yalnızca sizin ekranınızdan silinsin mi? Karşı taraf etkilenmez.`)) return;
+    const r = await db.rpc('sohbet_temizle', { sid:x.id }); r.error ? hata(r.error) : liste();
+  }, x.ozel_anahtar)];
+  if (!x.ozel_anahtar && !x.alan) o.push(secenek(x.olusturan === ben || yonetici ? '🗑️ Grubu herkes için sil' : '🚪 Gruptan ayrıl', async () => { if (await grupSil(x)) liste(); }, true));
+  sayfaAc(ad, ...o);
+}
 async function fotolariSil(id) {
   try {
     const { data } = await db.storage.from('fotolar').list(String(id), { limit:1000 });
@@ -353,7 +526,7 @@ async function panel() {
     s.error ? hata(s.error) : panel();
   })) : [bosEkran('', 'Grup yok')]));
   $('uyeListe').replaceChildren(...uy.data.map(u => kart(harf(u.ad), u.ad + (u.id === ben ? ' (siz)' : ''),
-    (u.alan === 'aile' ? 'Aile' : 'Arkadaşlar') + ' · ' + (gorulme(u) || '—'), u.id === ben ? '' : 'çıkar ✖', async () => {
+    (u.alan === 'aile' ? 'Aile' : 'Arkadaşlar') + ' · ' + (u.abone ? '🔔' + u.abone : '⚠️ bildirim kaydı yok') + ' · ' + (gorulme(u) || '—'), u.id === ben ? '' : 'çıkar ✖', async () => {
     if (u.id === ben || !confirm(u.ad + ' çıkarılsın mı? Mesajları da silinir.')) return;
     const s = await db.rpc('uye_cikar', { parola, kim:u.id });
     s.error ? hata(s.error) : panel();
@@ -420,21 +593,13 @@ function grupYapAc() {
 }
 $('menuBtn').onclick = async () => {
   const s = aktifSohbet; if (!s || s.ozel_anahtar || s.alan) return;
-  if (s.olusturan === ben || yonetici) {
-    if (!confirm(`"${s.ad}" grubu HERKES için silinsin mi? Tüm mesajlar ve fotoğraflar gider.`)) return;
-    await fotolariSil(s.id);
-    const r = await db.rpc('sohbet_sil', { sid:s.id }); if (r.error) return hata(r.error);
-  } else {
-    if (!confirm(`"${s.ad}" grubundan ayrılmak istiyor musunuz?`)) return;
-    const r = await db.rpc('gruptan_ayril', { sid:s.id }); if (r.error) return hata(r.error);
-  }
-  history.back();
+  if (await grupSil(s)) history.back();
 };
 async function yukle() {
   const oda = aktif;
   const { data, error } = await db.from('mesajlar').select().eq('sohbet', oda).order('id', { ascending:false }).limit(100);
   if (error) return hata(error);
-  for (const m of data.reverse()) { if (aktif !== oda) return; await goster(m); }
+  for (const m of data.filter(x => !gizliSet.has(x.id)).reverse()) { if (aktif !== oda) return; await goster(m); }
   okumaYukle(oda); okunduYaz();
 }
 async function goster(m) {
@@ -457,7 +622,7 @@ async function goster(m) {
     const img = new Image(); img.onload = asagi; img.onclick = () => { $('tam').firstChild.src = img.src; $('tam').hidden = false; katmanAc(() => $('tam').hidden = true); }; img.src = data?.signedUrl || ''; img.alt = 'Fotoğraf'; d.append(img);
   }
   if (m.metin) d.append(m.metin);
-  mesajMap.set(m.id, m);
+  mesajMap.set(m.id, m); uzunBas(d, () => mesajMenu(m));
   if (m.gonderen === ben) { const t = document.createElement('span'); d.append(t); tikBoya(t, m); }
   else { aktifSonId = Math.max(aktifSonId, m.id); if (!document.hidden) okunduYaz(); }
   asagi();
@@ -479,7 +644,9 @@ $('kayit').onclick = async () => {
   }
   if (error) return hata(error);
   const r = await db.rpc('katil', { davet:$('kod').value, isim:$('ad').value.trim() });
-  r.error ? hata(r.error) : baslat();
+  if (r.error) return hata(r.error);
+  db.functions.invoke('bildirim', { body:{ yeni:true } }).catch(() => {});
+  baslat();
 };
 $('yaz').onsubmit = async e => {
   e.preventDefault();
@@ -508,7 +675,12 @@ $('dosya').onchange = $('kamera').onchange = async e => {
   } catch (e) { hata(e); }
   giris.value = '';
 };
-const haber = id => db.functions.invoke('bildirim', { body:{ id } });
+let haberUyari = false;
+const haber = async id => {
+  const r = await db.functions.invoke('bildirim', { body:{ id } });
+  if (r.error) { console.warn('bildirim', r.error); if (!haberUyari) { haberUyari = true; alert('Bildirim sunucusuna ulaşılamıyor; karşı taraf bildirim alamayabilir. Ayarlar > Bildirimi test et ile kontrol edin.'); } }
+  return r;
+};
 const boy = () => { const t = $('metin'); t.style.height = '44px'; t.style.height = Math.min(t.scrollHeight + 2, 120) + 'px'; };
 $('metin').oninput = () => {
   boy();
@@ -527,14 +699,12 @@ async function abone() {
     applicationServerKey:Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0)) });
   const r = await db.rpc('abone_ol', { veri:s.toJSON() });
   if (r.error) throw r.error;
-  $('bildirim').textContent = '🔔 Bildirimler açık';
 }
 $('bildirim').onclick = async () => {
-  if (!('PushManager' in window)) return alert('iPhone: Safari > Paylaş > Ana Ekrana Ekle. Sonra simgeden açın.');
-  try {
-    if (await Notification.requestPermission() !== 'granted') return alert('Bildirim izni verilmedi. Tarayıcı ayarlarından izin verin.');
-    await abone();
-  } catch (e) { hata(e); }
+  const r = await db.functions.invoke('bildirim', { body:{ test:true } });
+  if (r.error) return alert('Bildirim sunucusuna ulaşılamadı. Supabase Edge Function güncel mi?\n' + (r.error.message || r.error));
+  const d = r.data || {};
+  alert('Kayıtlı cihaz: ' + (d.abone ?? '?') + ' · gönderilen: ' + (d.gonderilen ?? '?') + (d.hata?.length ? '\nHata kodu: ' + d.hata.join(', ') : '') + (d.abone === 0 ? '\nBu hesapta bildirim kaydı yok. Sayfayı yenileyip bildirim iznini verin.' : ''));
 };
 document.addEventListener('visibilitychange', () => !document.hidden && kanal && yenile());
 const katman = [];
@@ -543,6 +713,7 @@ addEventListener('popstate', () => katman.pop()?.());
 
 const avatarlar = {}, avatarSurum = {};
 async function avatarYukle(kisiler) {
+  (kisiler || []).forEach(x => { if (!x.avatar_zaman && avatarlar[x.id]) { delete avatarlar[x.id]; delete avatarSurum[x.id]; } });
   const eski = (kisiler || []).filter(x => x.avatar_zaman && avatarSurum[x.id] !== x.avatar_zaman);
   if (!eski.length) return;
   const { data } = await db.from('uyeler').select('id,avatar,avatar_zaman').in('id', eski.map(x => x.id));
@@ -579,11 +750,17 @@ $('zemin').onchange = () => { sakla('zemin', $('zemin').value); tema(); };
 tema();
 $('ayarBtn').onclick = () => {
   $('benimAv').src = avatarlar[ben] || 'simge.png'; $('benAd').textContent = adlar[ben] || '';
-  $('alanYazi').textContent = benAlan === 'arkadas' ? 'Arkadaşlar alanı' : 'Aile alanı'; $('ayarlar').hidden = false;
+  $('alanYazi').textContent = benAlan === 'arkadas' ? 'Arkadaşlar alanı' : 'Aile alanı';
+  $('tTitresim').checked = tercih.titresim; $('tSes').checked = tercih.ses; $('tBildirim').checked = tercih.bildirim; $('yonBtn').hidden = !yonetici; $('ayarlar').hidden = false;
   katmanAc(() => $('ayarlar').hidden = true);
 };
 $('ayarKapat').onclick = () => history.back();
-$('avatarBtn').onclick = $('benimAv').onclick = () => $('avatarDosya').click();
+$('benimAv').onclick = () => sayfaAc('Profil fotoğrafı',
+  dugme('📷 Yeni fotoğraf seç', () => { $('avatarDosya').click(); history.back(); }),
+  secenek('🗑️ Fotoğrafı sil', async () => {
+    const r = await db.rpc('avatar_sil'); if (r.error) return hata(r.error);
+    delete avatarlar[ben]; delete avatarSurum[ben]; $('benimAv').src = 'simge.png'; nabiz();
+  }, true));
 $('avatarDosya').onchange = async () => {
   const f = $('avatarDosya').files[0]; if (!f) return;
   try {
@@ -603,7 +780,7 @@ let sesBaglam, zilZaman;
 const sesAc = () => { try { sesBaglam ??= new (window.AudioContext || window.webkitAudioContext)(); sesBaglam.resume(); } catch {} };
 addEventListener('pointerdown', sesAc, { passive:true });
 function bip(sure, vol) {
-  if (!sesBaglam) return;
+  if (!sesBaglam || !tercih.ses) return;
   const t = sesBaglam.currentTime, g = sesBaglam.createGain();
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
   g.gain.setValueAtTime(vol, t + sure - .03); g.gain.linearRampToValueAtTime(0, t + sure); g.connect(sesBaglam.destination);
@@ -611,7 +788,7 @@ function bip(sure, vol) {
 }
 function zilBaslat(gelen) {
   zilDurdur(); sesAc();
-  const tur = () => { bip(.22, gelen ? .5 : .3); setTimeout(() => bip(.22, gelen ? .5 : .3), 340); if (gelen) navigator.vibrate?.([220, 120, 220]); };
+  const tur = () => { bip(.22, gelen ? .5 : .3); setTimeout(() => bip(.22, gelen ? .5 : .3), 340); if (gelen && tercih.titresim) navigator.vibrate?.([220, 120, 220]); };
   tur(); zilZaman = setInterval(tur, gelen ? 2200 : 3000);
 }
 const zilDurdur = () => { clearInterval(zilZaman); zilZaman = null; };
@@ -657,11 +834,16 @@ function teslimYaz(sid, id) {
 }
 let aramaVideo, aramaOda, araYapan, baglandi, sureZaman, pc, yerel, karsi, cagri, teklif, tekrar, sure, dinliyor;
 const biten = new Set();
-async function dinle() {
-  if (dinliyor) return; dinliyor = true;
+let araKanal;
+async function dinle(yeniden) {
+  if (dinliyor && !yeniden) return; dinliyor = true;
+  if (araKanal) db.removeChannel(araKanal);
   await db.realtime.setAuth();
-  db.channel('ara:' + ben, { config:{ private:true } }).on('broadcast', { event:'sinyal' }, ({ payload }) => sinyal(payload)).subscribe();
+  araKanal = db.channel('ara:' + ben, { config:{ private:true } }).on('broadcast', { event:'sinyal' }, ({ payload }) => sinyal(payload)).subscribe();
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ben) dinle(true); });
+if (navigator.serviceWorker?.addEventListener) navigator.serviceWorker.addEventListener('message', e => { if (e.data?.tip === 'arama' && ben) dinle(true); });
+if (location.search.includes('arama')) setTimeout(() => ben && dinle(true), 1500);
 async function sinyalGonder(kime, v) {
   const k = db.channel('ara:' + kime, { config:{ private:true } });
   try {
@@ -714,6 +896,7 @@ async function ara(video) {
 async function sinyal(v) {
   if (v.tip === 'teklif') {
     if (biten.has(v.no)) return;
+    if (cagri && $('arama').hidden) bitir(false);
     if (cagri && cagri !== v.no) return sinyalGonder(v.kimden, { tip:'kapat', no:v.no });
     if (pc) return;
     if (!cagri) {
