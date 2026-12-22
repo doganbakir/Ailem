@@ -144,7 +144,7 @@ header small{font-size:11.5px;opacity:.8}
  <button id="cikisBtn">🚪 Çıkış yap</button><button id="ayarKapat">Geri</button>
  <div class="surum">Ailem v3.0</div></div>
 <div id="arama" hidden><video id="uzak" autoplay playsinline></video><video id="kendi" autoplay playsinline muted></video>
- <div id="aramaYazi"></div><div class="dugmeler"><button id="kabul">📞 Aç</button><button id="mikrofon">🎤 Sesi kapat</button><button id="kapatAra">Kapat</button></div></div>
+ <div id="aramaYazi"></div><div class="dugmeler"><button id="kabul">📞 Aç</button><button id="mikrofon">🎤 Sesi kapat</button><button id="hoparlor">🔊 Hoparlör</button><button id="kapatAra">Kapat</button></div></div>
 <div id="tam" hidden><img alt="Fotoğraf"></div>
 <div id="panel" hidden><h3>Yönetici paneli</h3><div id="ozet"></div>
  <label>Davet kodları</label><div id="kodlar"></div>
@@ -588,7 +588,7 @@ $('avatarDosya').onchange = async () => {
 };
 
 // sesli ve görüntülü arama (WebRTC)
-let pc, yerel, karsi, cagri, teklif, tekrar, sure, dinliyor;
+let aramaVideo, ses, sesKaynak, pc, yerel, karsi, cagri, teklif, tekrar, sure, dinliyor;
 const biten = new Set();
 async function dinle() {
   if (dinliyor) return; dinliyor = true;
@@ -607,17 +607,31 @@ async function sinyalGonder(kime, v) {
   db.removeChannel(k);
 }
 function ekranAc(yazi, gelen, video) {
-  $('aramaYazi').textContent = yazi; $('kabul').hidden = !gelen; $('mikrofon').hidden = gelen;
+  $('aramaYazi').textContent = yazi; $('kabul').hidden = !gelen; $('mikrofon').hidden = $('hoparlor').hidden = gelen;
   $('mikrofon').textContent = '🎤 Sesi kapat';
   $('uzak').style.opacity = $('kendi').style.opacity = video ? 1 : 0; $('arama').hidden = false;
 }
+function sesYonlendir(kulak) {
+  try {
+    sesKaynak?.disconnect(); sesKaynak = null;
+    const akis = $('uzak').srcObject;
+    if (kulak && akis) {
+      ses ??= new (window.AudioContext || window.webkitAudioContext)(); ses.resume();
+      sesKaynak = ses.createMediaStreamSource(akis); sesKaynak.connect(ses.destination); $('uzak').muted = true;
+    } else $('uzak').muted = false;
+  } catch (e) { console.warn(e); $('uzak').muted = false; kulak = false; }
+  $('hoparlor').textContent = kulak ? '📞 Kulaklık modu' : '🔊 Hoparlör';
+  $('hoparlor').dataset.kulak = kulak ? '1' : '';
+}
+$('hoparlor').onclick = () => sesYonlendir(!$('hoparlor').dataset.kulak);
 async function hazirla(video, no) {
+  aramaVideo = video;
   const akis = await navigator.mediaDevices.getUserMedia({ audio:true, video:video ? { facingMode:'user' } : false });
   if (cagri !== no) { akis.getTracks().forEach(t => t.stop()); return false; }
   yerel = akis; $('kendi').srcObject = akis;
   pc = new RTCPeerConnection({ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] });
   akis.getTracks().forEach(t => pc.addTrack(t, akis));
-  pc.ontrack = e => $('uzak').srcObject = e.streams[0];
+  pc.ontrack = e => { $('uzak').srcObject = e.streams[0]; sesYonlendir(!aramaVideo); };
   pc.onconnectionstatechange = () => {
     if (pc?.connectionState === 'connected') { clearTimeout(sure); clearInterval(tekrar); $('aramaYazi').textContent = adlar[karsi] || ''; }
     if (pc?.connectionState === 'failed') { bitir(true); alert('Bağlantı kurulamadı. Wi-Fi ile tekrar deneyin.'); }
@@ -677,6 +691,7 @@ function bitir(bildir) {
   if (bildir) sinyalGonder(karsi, { tip:'kapat', no:cagri });
   biten.add(cagri); clearInterval(tekrar); clearTimeout(sure);
   yerel?.getTracks().forEach(t => t.stop()); pc?.close();
+  sesKaynak?.disconnect(); sesKaynak = null; $('uzak').muted = false; $('hoparlor').dataset.kulak = '';
   pc = yerel = teklif = cagri = null; $('uzak').srcObject = $('kendi').srcObject = null; $('arama').hidden = true;
 }
 $('kapatAra').onclick = () => bitir(true);
